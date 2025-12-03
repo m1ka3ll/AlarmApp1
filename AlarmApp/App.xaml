@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application x:Class="AlarmApp.App"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <Color x:Key="Primary">#F97316</Color>
+            <Color x:Key="Background">#1E3A2F</Color>
+            <Color x:Key="Surface">#2D4A40</Color>
+            <Color x:Key="TextPrimary">White</Color>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

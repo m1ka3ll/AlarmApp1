@@ -1,0 +1,63 @@
+﻿<ContentPage
+    x:Class="AlarmApp.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Name="ThisPage"
+    BackgroundColor="#1E3A2F"
+    Title="Будильники">
+
+    <Grid Padding="20" RowDefinitions="Auto,*,Auto">
+        <Label
+      Text="Будильники"
+      TextColor="White"
+      FontSize="34"
+      FontAttributes="Bold"
+      HorizontalOptions="Center"
+      Margin="0,0,0,30"/>
+
+        <CollectionView
+      Grid.Row="1"
+      ItemsSource="{Binding Alarms}"
+      Margin="0,0,0,20">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="20" Margin="0,5" BackgroundColor="#2D4A40" >
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackLayout Grid.Column="0">
+                            <Label Text="{Binding Title}" FontSize="20" TextColor="White" FontAttributes="Bold"/>
+                            <Label Text="{Binding Description}" FontSize="16" TextColor="#EACEA2" MaxLines="2"/>
+                        </StackLayout>
+                        <Label Grid.Column="1" Text="{Binding Time, StringFormat='{0:hh\\:mm}'}" FontSize="76" FontAttributes="Bold" TextColor="#F97316" HorizontalOptions="End"/>
+
+                        <CheckBox Grid.Column="2" IsChecked="{Binding IsEnabled}">
+                            <CheckBox.Behaviors>
+                                <toolkit:EventToCommandBehavior
+                  EventName="CheckedChanged"
+                  Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.ToggleAlarmCommand}"
+                  CommandParameter="{Binding .}"/>
+                            </CheckBox.Behaviors>
+                        </CheckBox>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button
+      Grid.Row="2"
+      Text="Добавить будильник"
+      Command="{Binding AddAlarmCommand}"
+      BackgroundColor="#F97316"
+      TextColor="White"
+      CornerRadius="30"
+      HeightRequest="70"
+      FontSize="20"
+      FontAttributes="Bold"
+      BorderColor="#F97316"
+      BorderWidth="0"/>
+    </Grid>
+</ContentPage>
