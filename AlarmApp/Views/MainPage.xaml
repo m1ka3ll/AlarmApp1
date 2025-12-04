@@ -32,7 +32,7 @@
                             <Label Text="{Binding Title}" FontSize="20" TextColor="White" FontAttributes="Bold"/>
                             <Label Text="{Binding Description}" FontSize="16" TextColor="#EACEA2" MaxLines="2"/>
                         </StackLayout>
-                        <Label Grid.Column="1" Text="{Binding Time, StringFormat='{0:hh\\:mm}'}" FontSize="76" FontAttributes="Bold" TextColor="#F97316" HorizontalOptions="End"/>
+                        <Label Grid.Column="1" Text="{Binding Time, StringFormat='{}{0:HH\\:mm}'} " FontSize="76" FontAttributes="Bold" TextColor="#F97316" HorizontalOptions="End"/>
 
                         <CheckBox Grid.Column="2" IsChecked="{Binding IsEnabled}">
                             <CheckBox.Behaviors>

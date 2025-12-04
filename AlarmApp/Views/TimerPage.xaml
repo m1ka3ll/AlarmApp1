@@ -1,0 +1,79 @@
+﻿<ContentPage
+    x:Class="AlarmApp.Views.TimerPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#1E3A2F"
+    Title="Таймер и секундомер">
+
+    <Grid Padding="20" RowDefinitions="Auto,Auto,*">
+
+        <!-- Переключатель режимов -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,*"
+              Margin="0,0,0,20">
+            <Button Grid.Column="0"
+                    Text="Таймер"
+                    Command="{Binding SetModeCommand}"
+                    CommandParameter="Timer"
+                    BackgroundColor="{Binding TimerButtonColor}"
+                    TextColor="White"/>
+            <Button Grid.Column="1"
+                    Text="Секундомер"
+                    Command="{Binding SetModeCommand}"
+                    CommandParameter="Stopwatch"
+                    BackgroundColor="{Binding StopwatchButtonColor}"
+                    TextColor="White"
+                    Margin="10,0,0,0"/>
+        </Grid>
+
+        <!-- Отображение времени -->
+        <Label Grid.Row="1"
+               Text="{Binding DisplayTime}"
+               FontSize="48"
+               FontAttributes="Bold"
+               TextColor="#F97316"
+               HorizontalOptions="Center"
+               Margin="0,0,0,20"/>
+
+        <!-- Управляющие кнопки -->
+        <StackLayout Grid.Row="2"
+                     Orientation="Vertical"
+                     Spacing="15">
+
+            <!-- Для таймера: ввод значения -->
+            <StackLayout Orientation="Horizontal"
+                         HorizontalOptions="Center"
+                         Spacing="10"
+                         IsVisible="{Binding IsTimerMode}">
+                <Entry WidthRequest="70"
+                       Keyboard="Numeric"
+                       Placeholder="Часы"
+                       Text="{Binding TimerHours}"/>
+                <Entry WidthRequest="70"
+                       Keyboard="Numeric"
+                       Placeholder="Мин"
+                       Text="{Binding TimerMinutes}"/>
+                <Entry WidthRequest="70"
+                       Keyboard="Numeric"
+                       Placeholder="Сек"
+                       Text="{Binding TimerSeconds}"/>
+            </StackLayout>
+
+            <StackLayout Orientation="Horizontal"
+                         HorizontalOptions="Center"
+                         Spacing="15">
+                <Button Text="Старт"
+                        Command="{Binding StartCommand}"
+                        BackgroundColor="#F97316"
+                        TextColor="White"/>
+                <Button Text="Пауза"
+                        Command="{Binding PauseCommand}"
+                        BackgroundColor="#2D4A40"
+                        TextColor="White"/>
+                <Button Text="Сброс"
+                        Command="{Binding ResetCommand}"
+                        BackgroundColor="#2D4A40"
+                        TextColor="White"/>
+            </StackLayout>
+        </StackLayout>
+    </Grid>
+</ContentPage>

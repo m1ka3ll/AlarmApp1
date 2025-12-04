@@ -7,29 +7,67 @@
 
 	<ScrollView>
 		<Grid Padding="30" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
-			<Label Grid.Row="0" Text="Будильник" TextColor="White" FontSize="34"
-                   FontAttributes="Bold" HorizontalOptions="Center" Margin="0,0,0,40"/>
+			<Label Grid.Row="0"
+                   Text="Будильник"
+                   TextColor="White"
+                   FontSize="34"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,40" />
 
-			<Entry Grid.Row="1" Placeholder="Название" Text="{Binding Title}"
-                   BackgroundColor="White" TextColor="#1E3A2F" HeightRequest="50"
-                   FontSize="18" Margin="0,0,0,20" PlaceholderColor="#B0B0B0"/>
+			<Entry Grid.Row="1"
+                   Placeholder="Название"
+                   Text="{Binding Title}"
+                   BackgroundColor="White"
+                   TextColor="#1E3A2F"
+                   HeightRequest="50"
+                   FontSize="18"
+                   Margin="0,0,0,20"
+                   PlaceholderColor="#B0B0B0" />
 
-			<Entry Grid.Row="2" Placeholder="Описание" Text="{Binding Description}"
-                   BackgroundColor="White" TextColor="#1E3A2F" HeightRequest="50"
-                   FontSize="18" Margin="0,0,0,30" PlaceholderColor="#B0B0B0"/>
+			<Entry Grid.Row="2"
+                   Placeholder="Описание"
+                   Text="{Binding Description}"
+                   BackgroundColor="White"
+                   TextColor="#1E3A2F"
+                   HeightRequest="50"
+                   FontSize="18"
+                   Margin="0,0,0,30"
+                   PlaceholderColor="#B0B0B0" />
 
-			<TimePicker Grid.Row="3" Time="{Binding Time}" Format="HH:mm"
-                        FontSize="80" TextColor="#F97316" BackgroundColor="Transparent"
-                        HorizontalOptions="Center" VerticalOptions="Center"/>
+			<!-- ВАЖНО: TimeSpan -->
+			<TimePicker Grid.Row="3"
+                        Time="{Binding TimeSpan}"
+                        Format="HH:mm"
+                        FontSize="80"
+                        TextColor="#F97316"
+                        BackgroundColor="Transparent"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center" />
 
-			<Grid Grid.Row="4" ColumnDefinitions="*,*" Margin="0,40,0,0">
-				<Button Grid.Column="0" Text="Отмена" Command="{Binding CancelCommand}"
-						BackgroundColor="Transparent" TextColor="#EACEA2"
-						BorderColor="#F97316" BorderWidth="2" CornerRadius="25"
-						HeightRequest="60" FontSize="18"/>
-				<Button Grid.Column="1" Text="Сохранить" Command="{Binding SaveAlarmCommand}"
-						BackgroundColor="#F97316" TextColor="White" CornerRadius="25"
-						HeightRequest="60" FontSize="18" Margin="20,0,0,0"/>
+			<Grid Grid.Row="4"
+                  ColumnDefinitions="*,*"
+                  Margin="0,40,0,0">
+				<Button Grid.Column="0"
+                        Text="Отмена"
+                        Command="{Binding CancelCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="#EACEA2"
+                        BorderColor="#F97316"
+                        BorderWidth="2"
+                        CornerRadius="25"
+                        HeightRequest="60"
+                        FontSize="18" />
+
+				<Button Grid.Column="1"
+                        Text="Сохранить"
+                        Command="{Binding SaveAlarmCommand}"
+                        BackgroundColor="#F97316"
+                        TextColor="White"
+                        CornerRadius="25"
+                        HeightRequest="60"
+                        FontSize="18"
+                        Margin="20,0,0,0" />
 			</Grid>
 		</Grid>
 	</ScrollView>
