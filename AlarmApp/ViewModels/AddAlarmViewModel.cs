@@ -9,15 +9,9 @@ public partial class AddAlarmViewModel : ObservableObject
 {
     private readonly AlarmService _alarmService;
 
-    [ObservableProperty]
-    private string title = string.Empty;
-
-    [ObservableProperty]
-    private string description = string.Empty;
-
-    // Свойство для биндинга с TimePicker (он работает с TimeSpan)
-    [ObservableProperty]
-    private TimeSpan timeSpan = DateTime.Now.AddHours(1).TimeOfDay;
+    [ObservableProperty] private string title = string.Empty;
+    [ObservableProperty] private string description = string.Empty;
+    [ObservableProperty] private TimeSpan timeSpan = DateTime.Now.AddHours(1).TimeOfDay;
 
     public AddAlarmViewModel(AlarmService alarmService)
     {
@@ -27,9 +21,7 @@ public partial class AddAlarmViewModel : ObservableObject
     [RelayCommand]
     private async Task SaveAlarm()
     {
-        // Конвертация выбранного значения в TimeOnly
         var selectedTime = TimeOnly.FromTimeSpan(TimeSpan);
-
         var newAlarm = new Alarm
         {
             Title = Title,
@@ -38,14 +30,10 @@ public partial class AddAlarmViewModel : ObservableObject
             IsEnabled = true,
             IsRepeating = false
         };
-
         await _alarmService.SaveAlarmAsync(newAlarm);
         await Shell.Current.GoToAsync("..");
     }
 
     [RelayCommand]
-    private async Task Cancel()
-    {
-        await Shell.Current.GoToAsync("..");
-    }
+    private async Task Cancel() => await Shell.Current.GoToAsync("..");
 }
